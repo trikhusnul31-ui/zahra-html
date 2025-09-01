@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Daftar Hadir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .presence-item {
+            transition: all 0.3s ease;
+            border-left: 4px solid #4F46E5;
+        }
+        
+        .presence-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .success-toast {
+            animation: slideIn 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">Sistem Daftar Hadir</h1>
+            <p class="text-blue-100">Catat kehadiran Anda dengan mudah dan cepat</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Form Section -->
+            <div class="card rounded-2xl p-6 shadow-xl">
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-white rounded-full flex items-center justify-center">
+                        <svg class="w-10 h-10 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-semibold text-white mb-2">Tandai Kehadiran</h2>
+                    <p class="text-blue-100">Isi data diri Anda di bawah ini</p>
+                </div>
+
+                <form id="presenceForm" class="space-y-4">
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-2" for="name">
+                            Nama Lengkap
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            required
+                            class="w-full px-4 py-3 bg-white/90 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
+                            placeholder="Masukkan nama lengkap">
+                    </div>
+
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-2" for="email">
+                            Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            required
+                            class="w-full px-4 py-3 bg-white/90 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
+                            placeholder="nama@email.com">
+                    </div>
+
+                    <button 
+                        type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <div class="flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Tandai Hadir
+                        </div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Presence List Section -->
+            <div class="card rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-semibold text-white">Daftar Hadir</h2>
+                    <span id="totalPresence" class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        0 orang
+                    </span>
+                </div>
+
+                <div class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                    <div id="presenceList" class="space-y-3">
+                        <div class="text-center py-8">
+                            <svg class="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <p class="text-blue-100">Belum ada data kehadiran</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-600">
+                    <div class="flex items-center justify-between text-sm text-blue-100">
+                        <span>Terakhir diperbarui:</span>
+                        <span id="lastUpdate">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <div class="card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-white" id="todayCount">0</div>
+                <div class="text-blue-100 text-sm">Hadir Hari Ini</div>
+            </div>
+            <div class="card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-white" id="weekCount">0</div>
+                <div class="text-blue-100 text-sm">Minggu Ini</div>
+            </div>
+            <div class="card rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold text-white" id="totalCount">0</div>
+                <div class="text-blue-100 text-sm">Total
